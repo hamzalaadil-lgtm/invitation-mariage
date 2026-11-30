@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation de Mariage - Hamza & Rajae</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Cormorant Garamond, Great Vibes, Montserrat & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Confettis -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F2',
+                        cream: '#F3ECE1',
+                        gold: {
+                            light: '#E6D2A2',
+                            DEFAULT: '#C5A059',
+                            dark: '#9E7B36',
+                        },
+                        emeraldDeep: '#0F2E26',
+                        charcoal: '#2C2C2C'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles personnalisés pour l'enveloppe, la texture et les animations */
+        body {
+            background-color: #FAF7F2;
+            color: #2C2C2C;
+            overflow-x: hidden;
+        }
+
+        /* Ouverture de l'enveloppe avec transition fluide */
+        #envelope-overlay {
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope-opened {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: scale(1.06);
+        }
+
+        /* Sceau de cire doré */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #D9B66C, #A67F32 70%, #7A591A 100%);
+            box-shadow: 0 10px 25px rgba(15, 46, 38, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.5);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+        }
+
+        .wax-seal:hover, .wax-seal:active {
+            transform: scale(1.07);
+            box-shadow: 0 14px 30px rgba(197, 160, 89, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Apparition au défilement */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pétales flottants */
+        .floating-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: petalFall linear infinite;
+            opacity: 0.65;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(108vh) rotate(360deg) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        /* Double bordure dorée */
+        .gold-double-border {
+            position: relative;
+            border: 1px solid #C5A059;
+        }
+
+        .gold-double-border::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- Conteneur des pétales flottants -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. ÉCRAN D'OUVERTURE : ENVELOPPE CACHETÉE À LA CIRE                  -->
+    <!-- ===================================================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-emeraldDeep text-ivory px-4 text-center overflow-hidden">
+        <!-- Motif géométrique discret -->
+        <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="arabesque-bg" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="#C5A059" stroke-width="1"/>
+                    <circle cx="40" cy="40" r="14" fill="none" stroke="#C5A059" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#arabesque-bg)"/>
+        </svg>
+
+        <div class="relative z-10 w-full max-w-md p-7 sm:p-11 rounded-3xl border border-gold/40 bg-emeraldDeep/95 backdrop-blur-sm shadow-2xl">
+            <!-- Bismillah en calligraphie arabe -->
+            <p lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-3xl text-gold-light mb-3 leading-relaxed">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+
+            <p class="uppercase tracking-[0.26em] text-[11px] sm:text-xs text-gold-light/90 mb-3">
+                Faire-Part de Mariage
+            </p>
+
+            <h1 id="env-names" class="font-script text-5xl sm:text-6xl text-gold mb-2">
+                Hamza & Rajae
+            </h1>
+
+            <p id="env-date" class="font-serif italic text-lg text-ivory/85 mb-7">
+                Samedi 16 Janvier 2027
+            </p>
+
+            <!-- Séparateur -->
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <span class="h-[1px] w-12 bg-gold/50"></span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                <span class="h-[1px] w-12 bg-gold/50"></span>
+            </div>
+
+            <!-- Sceau de cire interactif -->
+            <button id="open-envelope-btn" onclick="openInvitation()" class="group relative mx-auto flex flex-col items-center focus:outline-none cursor-pointer p-2" aria-label="Ouvrir l'invitation">
+                <div class="wax-seal w-24 h-24 rounded-full flex items-center justify-center border-2 border-gold-light/75 mb-4">
+                    <span id="env-initials" class="font-serif text-2xl font-bold tracking-widest text-emeraldDeep">H & R</span>
+                </div>
+                <span class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/70 bg-gold/15 text-gold-light text-xs uppercase tracking-[0.2em] group-hover:bg-gold group-hover:text-emeraldDeep transition-all duration-300">
+                    Ouvrir l'invitation
+                    <i data-lucide="mail-open" class="w-4 h-4"></i>
+                </span>
+            </button>
+
+            <p class="mt-5 text-[11px] text-ivory/55 tracking-wide">
+                Touchez le sceau pour découvrir l'invitation
+            </p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BARRE D'OUTILS FLOTTANTE (MÉLODIE, RÉPONSES & PERSONNALISATION)      -->
+    <!-- ===================================================================== -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+        <!-- Bouton Mélodie douce Web Audio API -->
+        <button id="music-toggle-btn" onclick="toggleAmbientMusic()" title="Activer ou couper la mélodie" class="p-3 rounded-full bg-emeraldDeep text-gold border border-gold/50 shadow-lg hover:scale-105 transition-transform flex items-center gap-2 cursor-pointer">
+            <i id="music-icon" data-lucide="volume-x" class="w-5 h-5"></i>
+            <span id="music-label" class="hidden sm:inline text-xs font-medium pr-1">Mélodie</span>
+        </button>
+
+        <!-- Bouton Réponses RSVP -->
+        <button onclick="openModal('rsvp-list-modal')" title="Voir les réponses RSVP" class="p-3 rounded-full bg-white/95 text-emeraldDeep border border-gold/50 shadow-lg hover:scale-105 transition-transform relative cursor-pointer">
+            <i data-lucide="users" class="w-5 h-5 text-gold-dark"></i>
+            <span id="rsvp-badge" class="absolute -top-1 -right-1 bg-emeraldDeep text-gold text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border border-gold">0</span>
+        </button>
+
+        <!-- Bouton Personnaliser & Exporter -->
+        <button onclick="openModal('edit-modal')" title="Personnaliser, copier ou télécharger le fichier" class="p-3 rounded-full bg-white/95 text-emeraldDeep border border-gold/50 shadow-lg hover:scale-105 transition-transform flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-gold-dark"></i>
+            <span class="hidden md:inline text-xs font-medium text-emeraldDeep">Personnaliser</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU PRINCIPAL DU FAIRE-PART                                       -->
+    <!-- ===================================================================== -->
+    <main class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-14 sm:space-y-20">
+
+        <!-- EN-TÊTE : BISMILLAH & PRÉNOMS -->
+        <header class="reveal-section text-center bg-white/95 backdrop-blur-md rounded-3xl p-7 sm:p-14 shadow-xl gold-double-border">
+            <p lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-3xl text-gold-dark mb-4 leading-relaxed">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+
+            <!-- Ornement floral SVG -->
+            <div class="flex justify-center mb-5 text-gold">
+                <svg class="w-24 h-10" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 6 C45 6, 35 20, 10 20 M60 6 C75 6, 85 20, 110 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M60 12 L65 20 L60 28 L55 20 Z" fill="currentColor"/>
+                    <circle cx="30" cy="16" r="2" fill="currentColor"/>
+                    <circle cx="90" cy="16" r="2" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.22em] text-xs sm:text-sm text-charcoal/70 mb-3">
+                Les familles ont l'immense joie de vous convier au mariage de
+            </p>
+
+            <h2 id="main-names" class="font-script text-6xl sm:text-7xl md:text-8xl text-emeraldDeep my-3 leading-tight">
+                Hamza & Rajae
+            </h2>
+
+            <div class="inline-block mt-4 px-6 py-2.5 rounded-full bg-cream border border-gold/40">
+                <p id="main-date-display" class="font-serif text-xl sm:text-2xl font-semibold text-emeraldDeep tracking-wide">
+                    Samedi 16 Janvier 2027
+                </p>
+            </div>
+
+            <p id="main-city-display" class="mt-3 text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-dark font-medium">
+                Casablanca • Maroc
+            </p>
+        </header>
+
+        <!-- SECTION CORANIQUE : SOURATE AR-RUM, VERSET 21 -->
+        <section class="reveal-section bg-cream/95 backdrop-blur-md rounded-3xl p-7 sm:p-12 shadow-lg gold-double-border text-center">
+            <div class="flex items-center justify-center gap-3 mb-5 text-gold">
+                <span class="h-[1px] w-12 bg-gold/50"></span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span class="h-[1px] w-12 bg-gold/50"></span>
+            </div>
+
+            <blockquote lang="ar" dir="rtl" class="font-arabic text-2xl sm:text-3xl md:text-4xl text-emeraldDeep leading-[2.15] sm:leading-[2.25] max-w-2xl mx-auto px-1">
+                ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+            </blockquote>
+
+            <p lang="ar" dir="rtl" class="font-arabic text-lg sm:text-xl text-gold-dark mt-3 mb-5">
+                صَدَقَ اللَّهُ الْعَظِيمُ
+            </p>
+
+            <div class="w-16 h-[1px] bg-gold/40 mx-auto mb-4"></div>
+
+            <p class="font-serif italic text-base sm:text-lg text-charcoal/85 max-w-xl mx-auto leading-relaxed">
+                « Et parmi Ses signes Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles et Il a mis entre vous de l'affection et de la bonté. »
+            </p>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-dark font-semibold mt-2">
+                Sourate Ar-Rum, v. 21
+            </p>
+        </section>
+
+        <!-- COMPTE À REBOURS EN DIRECT -->
+        <section class="reveal-section text-center">
+            <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep mb-2">Le Grand Jour Approche</h3>
+            <p class="text-sm text-charcoal/70 mb-7">Rendez-vous en Janvier 2027 pour célébrer ensemble</p>
+
+            <div class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
+                <div class="bg-emeraldDeep text-ivory rounded-2xl p-3.5 sm:p-6 shadow-lg border border-gold/40">
+                    <span id="cd-days" class="block font-serif text-2xl sm:text-5xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/80 mt-1 block">Jours</span>
+                </div>
+                <div class="bg-emeraldDeep text-ivory rounded-2xl p-3.5 sm:p-6 shadow-lg border border-gold/40">
+                    <span id="cd-hours" class="block font-serif text-2xl sm:text-5xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/80 mt-1 block">Heures</span>
+                </div>
+                <div class="bg-emeraldDeep text-ivory rounded-2xl p-3.5 sm:p-6 shadow-lg border border-gold/40">
+                    <span id="cd-minutes" class="block font-serif text-2xl sm:text-5xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/80 mt-1 block">Minutes</span>
+                </div>
+                <div class="bg-emeraldDeep text-ivory rounded-2xl p-3.5 sm:p-6 shadow-lg border border-gold/40">
+                    <span id="cd-seconds" class="block font-serif text-2xl sm:text-5xl font-bold text-gold">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory/80 mt-1 block">Secondes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRAMME DE LA SOIRÉE -->
+        <section class="reveal-section bg-white/95 rounded-3xl p-7 sm:p-12 shadow-lg border border-gold/30">
+            <div class="text-center mb-9">
+                <span class="uppercase tracking-[0.25em] text-xs text-gold-dark font-semibold">Déroulement</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep mt-1">Programme de la Célébration</h3>
+            </div>
+
+            <div class="relative max-w-xl mx-auto space-y-7 before:absolute before:inset-y-0 before:left-6 sm:before:left-1/2 before:w-[1px] before:bg-gold/50">
+                <div class="relative flex items-center justify-between sm:justify-normal sm:odd:flex-row-reverse">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-full bg-emeraldDeep text-gold border-2 border-gold shadow-md z-10 shrink-0 sm:mx-auto">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] sm:w-[calc(50%-2.5rem)] bg-cream/80 p-4 sm:p-5 rounded-2xl border border-gold/25">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">19h30</span>
+                        <h4 class="font-serif text-xl font-bold text-emeraldDeep mt-0.5">Accueil des Invités</h4>
+                        <p class="text-sm text-charcoal/80 mt-1">Accueil chaleureux, douceurs et ambiance musicale.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between sm:justify-normal sm:odd:flex-row-reverse">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-full bg-emeraldDeep text-gold border-2 border-gold shadow-md z-10 shrink-0 sm:mx-auto">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] sm:w-[calc(50%-2.5rem)] bg-cream/80 p-4 sm:p-5 rounded-2xl border border-gold/25">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">21h00</span>
+                        <h4 class="font-serif text-xl font-bold text-emeraldDeep mt-0.5">Entrée des Mariés</h4>
+                        <p class="text-sm text-charcoal/80 mt-1">Célébration traditionnelle et moments de partage.</p>
+                    </div>
+                </div>
+
+                <div class="relative flex items-center justify-between sm:justify-normal sm:odd:flex-row-reverse">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-full bg-emeraldDeep text-gold border-2 border-gold shadow-md z-10 shrink-0 sm:mx-auto">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <div class="w-[calc(100%-4rem)] sm:w-[calc(50%-2.5rem)] bg-cream/80 p-4 sm:p-5 rounded-2xl border border-gold/25">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-dark">22h30</span>
+                        <h4 class="font-serif text-xl font-bold text-emeraldDeep mt-0.5">Dîner de Gala & Soirée</h4>
+                        <p class="text-sm text-charcoal/80 mt-1">Dîner festif suivi des festivités.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIEU DE RÉCEPTION + GOOGLE MAPS & AGENDA -->
+        <section class="reveal-section bg-emeraldDeep text-ivory rounded-3xl p-7 sm:p-12 shadow-xl border border-gold/40 text-center">
+            <div class="max-w-xl mx-auto">
+                <div class="w-14 h-14 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto mb-4 text-gold">
+                    <i data-lucide="map-pin" class="w-7 h-7"></i>
+                </div>
+                <span class="uppercase tracking-[0.25em] text-xs text-gold-light">Lieu de Réception</span>
+                <h3 id="venue-name-display" class="font-serif text-3xl sm:text-4xl text-white mt-2 mb-2">Palais des Roses & Jardins</h3>
+                <p id="venue-address-display" class="text-ivory/80 text-sm sm:text-base mb-7">
+                    Casablanca, Maroc
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a id="venue-map-link" href="https://maps.google.com/?q=Casablanca+Maroc" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gold text-emeraldDeep font-semibold text-sm hover:bg-gold-light transition-colors shadow-md">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Google Maps
+                    </a>
+                    <button onclick="addToCalendar()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-gold/60 text-gold-light text-sm hover:bg-gold/10 transition-colors cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        Ajouter à l'Agenda (.ics)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIRMATION RSVP + ENVOI WHATSAPP -->
+        <section id="rsvp-section" class="reveal-section bg-white rounded-3xl p-7 sm:p-12 shadow-xl gold-double-border">
+            <div class="text-center max-w-lg mx-auto mb-8">
+                <span class="uppercase tracking-[0.25em] text-xs text-gold-dark font-semibold">Confirmation</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-emeraldDeep mt-1">Confirmez votre Présence</h3>
+                <p class="text-sm text-charcoal/70 mt-2">
+                    Merci de nous indiquer votre présence afin que nous puissions vous accueillir dans les meilleures conditions.
+                </p>
+            </div>
+
+            <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="max-w-xl mx-auto space-y-5">
+                <div>
+                    <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-2">
+                        Nom & Prénom *
+                    </label>
+                    <input type="text" id="guest-name" required placeholder="Ex: Salma Benali" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-gold/40 focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/15 outline-none text-sm">
+                </div>
+
+                <div>
+                    <span class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-2">
+                        Votre réponse *
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="Oui, avec grand plaisir" checked class="peer sr-only" onchange="toggleGuestCount(true)">
+                            <div class="p-4 rounded-xl border border-gold/40 bg-ivory peer-checked:bg-emeraldDeep peer-checked:text-white peer-checked:border-emeraldDeep transition-all flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-gold shrink-0"></i>
+                                <span class="text-sm font-medium">Présent(e) avec joie</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="attendance" value="Malheureusement absent(e)" class="peer sr-only" onchange="toggleGuestCount(false)">
+                            <div class="p-4 rounded-xl border border-gold/40 bg-ivory peer-checked:bg-charcoal peer-checked:text-white peer-checked:border-charcoal transition-all flex items-center gap-3">
+                                <i data-lucide="x-circle" class="w-5 h-5 text-gold shrink-0"></i>
+                                <span class="text-sm font-medium">Absent(e) à regret</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="guest-count-wrapper">
+                    <label for="guest-count" class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-2">
+                        Nombre de personnes
+                    </label>
+                    <select id="guest-count" class="w-full px-4 py-3.5 rounded-xl bg-ivory border border-gold/40 focus:border-emeraldDeep outline-none text-sm">
+                        <option value="1 personne">1 personne</option>
+                        <option value="2 personnes">2 personnes</option>
+                        <option value="3 personnes">3 personnes</option>
+                        <option value="4 personnes">4 personnes</option>
+                        <option value="5+ personnes">5 personnes ou plus</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="guest-message" class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-2">
+                        Message ou note particulière
+                    </label>
+                    <textarea id="guest-message" rows="3" placeholder="Tous nos vœux de bonheur à Hamza & Rajae..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/40 focus:border-emeraldDeep focus:ring-2 focus:ring-emeraldDeep/15 outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-emeraldDeep text-gold font-semibold uppercase tracking-[0.18em] text-xs sm:text-sm hover:bg-emeraldDeep/90 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Enregistrer & Préparer WhatsApp
+                </button>
+            </form>
+
+            <!-- Confirmation & lien WhatsApp -->
+            <div id="rsvp-success" class="hidden max-w-xl mx-auto text-center py-6 space-y-6">
+                <div class="w-16 h-16 rounded-full bg-emeraldDeep text-gold flex items-center justify-center mx-auto shadow-md">
+                    <i data-lucide="heart-handshake" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h4 class="font-serif text-3xl text-emeraldDeep">Merci, <span id="confirmed-guest-name" class="font-bold"></span> !</h4>
+                    <p class="text-sm text-charcoal/80 mt-2">
+                        Votre réponse est enregistrée. Appuyez ci-dessous pour l'envoyer directement sur WhatsApp :
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm shadow-md hover:brightness-95 transition-all">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Envoyer sur WhatsApp
+                    </a>
+                    <button onclick="resetRsvpForm()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-gold/50 text-emeraldDeep text-sm hover:bg-cream transition-all cursor-pointer">
+                        Nouvelle réponse
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIED DE PAGE -->
+        <footer class="text-center pb-14 text-charcoal/60 text-xs space-y-1.5">
+            <p id="footer-names" class="font-script text-3xl text-emeraldDeep">Hamza & Rajae</p>
+            <p>Janvier 2027 • Avec toute notre affection</p>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE PERSONNALISATION + EXPORT / COPIE HTML POUR MOBILE & DESKTOP   -->
+    <!-- ===================================================================== -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-gold/40 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-gold/20 pb-4 mb-5">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Personnaliser & Exporter</h3>
+                    <p class="text-xs text-charcoal/60">Modifiez vos infos puis copiez ou téléchargez <code>index.html</code></p>
+                </div>
+                <button onclick="closeModal('edit-modal')" class="p-2 rounded-full hover:bg-cream text-charcoal cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveCustomization(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Prénoms des Mariés</label>
+                    <input type="text" id="edit-names" value="Hamza & Rajae" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Date affichée</label>
+                        <input type="text" id="edit-date-text" value="Samedi 16 Janvier 2027" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Date & Heure (Janvier 2027)</label>
+                        <input type="datetime-local" id="edit-date-iso" value="2027-01-16T19:30" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Lieu / Salle</label>
+                    <input type="text" id="edit-venue" value="Palais des Roses & Jardins" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Adresse & Ville</label>
+                    <input type="text" id="edit-address" value="Casablanca, Maroc" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-emeraldDeep mb-1">Numéro WhatsApp (format international sans +)</label>
+                    <input type="tel" id="edit-whatsapp" value="212600000000" required class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-gold/40">
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('edit-modal')" class="px-4 py-2.5 rounded-full border border-gold/40 text-charcoal cursor-pointer">Fermer</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-emeraldDeep text-gold font-semibold cursor-pointer">Appliquer les changements</button>
+                </div>
+            </form>
+
+            <!-- Zone d'export direct du code HTML mis à jour -->
+            <div class="mt-6 pt-5 border-t border-gold/25 space-y-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-emeraldDeep">
+                    Exporter la page complète prête pour Netlify :
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="copyUpdatedHtml()" class="w-full py-3 px-4 rounded-xl bg-cream border border-gold/50 text-emeraldDeep font-semibold text-xs flex items-center justify-center gap-2 hover:bg-gold/20 transition-colors cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4 text-gold-dark"></i>
+                        <span id="copy-html-btn-label">Copier tout le code HTML</span>
+                    </button>
+                    <button type="button" onclick="downloadUpdatedHtml()" class="w-full py-3 px-4 rounded-xl bg-gold text-emeraldDeep font-semibold text-xs flex items-center justify-center gap-2 hover:bg-gold-light transition-colors cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Télécharger index.html</span>
+                    </button>
+                </div>
+                <p id="export-feedback" class="text-xs text-emeraldDeep font-medium hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE LISTE DES RÉPONSES RSVP                                        -->
+    <!-- ===================================================================== -->
+    <div id="rsvp-list-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-8 shadow-2xl border border-gold/40 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-gold/20 pb-4 mb-4">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Réponses Enregistrées</h3>
+                    <p class="text-xs text-charcoal/60">Confirmations stockées dans ce navigateur</p>
+                </div>
+                <button onclick="closeModal('rsvp-list-modal')" class="p-2 rounded-full hover:bg-cream text-charcoal cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="rsvp-entries-container" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+
+            <div class="border-t border-gold/20 pt-4 mt-4 flex items-center justify-between gap-2">
+                <button onclick="clearAllRsvps()" class="text-xs text-red-600 hover:underline cursor-pointer">Effacer tout</button>
+                <button onclick="copyRsvpSummary()" class="px-5 py-2.5 rounded-full bg-emeraldDeep text-gold text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span id="copy-rsvp-btn-text">Copier le récapitulatif</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPTS INTERACTIFS                                                   -->
+    <!-- ===================================================================== -->
+    <script>
+        lucide.createIcons();
+
+        // Configuration par défaut (Janvier 2027, Hamza & Rajae)
+        let weddingConfig = {
+            names: "Hamza & Rajae",
+            dateText: "Samedi 16 Janvier 2027",
+            dateIso: "2027-01-16T19:30",
+            venue: "Palais des Roses & Jardins",
+            address: "Casablanca, Maroc",
+            whatsapp: "212600000000"
+        };
+
+        try {
+            const saved = localStorage.getItem('wedding_config_jan2027');
+            if (saved) {
+                weddingConfig = { ...weddingConfig, ...JSON.parse(saved) };
+            }
+        } catch (err) {
+            console.warn("Lecture localStorage impossible", err);
+        }
+
+        function applyWeddingConfig() {
+            document.getElementById('env-names').textContent = weddingConfig.names;
+            document.getElementById('env-date').textContent = weddingConfig.dateText;
+            document.getElementById('main-names').textContent = weddingConfig.names;
+            document.getElementById('footer-names').textContent = weddingConfig.names;
+            document.getElementById('main-date-display').textContent = weddingConfig.dateText;
+            document.getElementById('venue-name-display').textContent = weddingConfig.venue;
+            document.getElementById('venue-address-display').textContent = weddingConfig.address;
+
+            const parts = weddingConfig.address.split(',');
+            const city = parts[parts.length - 1].trim() || weddingConfig.address;
+            document.getElementById('main-city-display').textContent = `${city} • Janvier 2027`;
+
+            document.getElementById('venue-map-link').href =
+                `https://maps.google.com/?q=${encodeURIComponent(weddingConfig.venue + ' ' + weddingConfig.address)}`;
+
+            const nameParts = weddingConfig.names.split('&');
+            if (nameParts.length >= 2) {
+                const i1 = nameParts[0].trim().charAt(0).toUpperCase();
+                const i2 = nameParts[1].trim().charAt(0).toUpperCase();
+                document.getElementById('env-initials').textContent = `${i1} & ${i2}`;
+            }
+
+            document.getElementById('edit-names').value = weddingConfig.names;
+            document.getElementById('edit-date-text').value = weddingConfig.dateText;
+            document.getElementById('edit-date-iso').value = weddingConfig.dateIso;
+            document.getElementById('edit-venue').value = weddingConfig.venue;
+            document.getElementById('edit-address').value = weddingConfig.address;
+            document.getElementById('edit-whatsapp').value = weddingConfig.whatsapp;
+        }
+
+        applyWeddingConfig();
+
+        // 1. Ouverture de l'enveloppe + pétales + mélodie douce
+        function openInvitation() {
+            const overlay = document.getElementById('envelope-overlay');
+            overlay.classList.add('envelope-opened');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 55,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#C5A059', '#E6D2A2', '#0F2E26']
+                });
+            }
+
+            if (!isMusicPlaying) {
+                toggleAmbientMusic(true);
+            }
+
+            setTimeout(checkScrollReveal, 250);
+        }
+
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            for (let i = 0; i < 14; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'floating-petal';
+                const size = Math.random() * 7 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.background = i % 2 === 0 ? 'radial-gradient(circle, #E6D2A2, #C5A059)' : '#C5A059';
+                petal.style.borderRadius = i % 2 === 0 ? '50% 0 50% 0' : '50%';
+                petal.style.animationDuration = `${Math.random() * 11 + 12}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        function checkScrollReveal() {
+            const sections = document.querySelectorAll('.reveal-section');
+            const triggerBottom = window.innerHeight * 0.9;
+            sections.forEach(sec => {
+                if (sec.getBoundingClientRect().top < triggerBottom) {
+                    sec.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkScrollReveal);
+        window.addEventListener('load', checkScrollReveal);
+
+        // 2. Compte à rebours vers Janvier 2027
+        function updateCountdown() {
+            const target = new Date(weddingConfig.dateIso).getTime();
+            const now = Date.now();
+            const diff = target - now;
+
+            if (isNaN(target) || diff <= 0) {
+                document.getElementById('cd-days').textContent = "00";
+                document.getElementById('cd-hours').textContent = "00";
+                document.getElementById('cd-minutes').textContent = "00";
+                document.getElementById('cd-seconds').textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 3. Mélodie douce générée via Web Audio API
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyTimer = null;
+        const gentleNotes = [293.66, 369.99, 440.00, 587.33, 554.37, 440.00, 369.99, 329.63, 246.94, 369.99, 440.00, 493.88];
+        let noteCursor = 0;
+
+        function playGentleNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.3);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 2.4);
+        }
+
+        function toggleAmbientMusic(forceStart = false) {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (isMusicPlaying && !forceStart) {
+                isMusicPlaying = false;
+                clearInterval(melodyTimer);
+                icon.setAttribute('data-lucide', 'volume-x');
+                label.textContent = 'Mélodie';
+                lucide.createIcons();
+                return;
+            }
+
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                icon.setAttribute('data-lucide', 'volume-2');
+                label.textContent = 'Active';
+                lucide.createIcons();
+
+                playGentleNote(gentleNotes[noteCursor]);
+                noteCursor = (noteCursor + 1) % gentleNotes.length;
+
+                melodyTimer = setInterval(() => {
+                    if (isMusicPlaying) {
+                        playGentleNote(gentleNotes[noteCursor]);
+                        noteCursor = (noteCursor + 1) % gentleNotes.length;
+                    }
+                }, 980);
+            }
+        }
+
+        // 4. RSVP & WhatsApp
+        let rsvpEntries = [];
+        try {
+            const savedRsvp = localStorage.getItem('wedding_rsvp_jan2027');
+            if (savedRsvp) rsvpEntries = JSON.parse(savedRsvp);
+        } catch (err) {}
+
+        function refreshRsvpUI() {
+            document.getElementById('rsvp-badge').textContent = rsvpEntries.length;
+            const container = document.getElementById('rsvp-entries-container');
+            if (!rsvpEntries.length) {
+                container.innerHTML = `<p class="text-center text-sm text-charcoal/50 py-8">Aucune réponse enregistrée pour le moment.</p>`;
+                return;
+            }
+            container.innerHTML = rsvpEntries.map(item => `
+                <div class="p-4 rounded-2xl bg-ivory border border-gold/30 flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-emeraldDeep text-sm">${escapeHtml(item.name)}</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full ${item.attending ? 'bg-emeraldDeep text-gold' : 'bg-gray-200 text-gray-700'}">
+                            ${item.attending ? escapeHtml(item.count) : 'Absent(e)'}
+                        </span>
+                    </div>
+                    ${item.note ? `<p class="text-xs italic text-charcoal/75 mt-1">"${escapeHtml(item.note)}"</p>` : ''}
+                </div>
+            `).join('');
+        }
+        refreshRsvpUI();
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function toggleGuestCount(show) {
+            document.getElementById('guest-count-wrapper').style.display = show ? 'block' : 'none';
+        }
+
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const attending = attendance.startsWith('Oui');
+            const count = attending ? document.getElementById('guest-count').value : '0 personne';
+            const note = document.getElementById('guest-message').value.trim();
+
+            rsvpEntries.unshift({ id: Date.now(), name, attendance, attending, count, note });
+            try {
+                localStorage.setItem('wedding_rsvp_jan2027', JSON.stringify(rsvpEntries));
+            } catch (err) {}
+            refreshRsvpUI();
+
+            const waMessage =
+                `Bonjour ${weddingConfig.names} ✨\n` +
+                `Confirmation pour le mariage (${weddingConfig.dateText}) :\n` +
+                `• Nom : ${name}\n` +
+                `• Présence : ${attendance}\n` +
+                (attending ? `• Nombre : ${count}\n` : '') +
+                (note ? `• Note : ${note}` : '');
+
+            const phone = weddingConfig.whatsapp.replace(/[^0-9]/g, '');
+            document.getElementById('confirmed-guest-name').textContent = name;
+            document.getElementById('whatsapp-send-link').href =
+                `https://wa.me/${phone}?text=${encodeURIComponent(waMessage)}`;
+
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('rsvp-success').classList.remove('hidden');
+
+            if (attending && typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#C5A059', '#0F2E26', '#E6D2A2']
+                });
+            }
+        }
+
+        function resetRsvpForm() {
+            document.getElementById('rsvp-success').classList.add('hidden');
+            document.getElementById('rsvp-form').classList.remove('hidden');
+        }
+
+        // 5. Modales, export & copie du code HTML mis à jour
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomization(event) {
+            event.preventDefault();
+            weddingConfig = {
+                names: document.getElementById('edit-names').value.trim(),
+                dateText: document.getElementById('edit-date-text').value.trim(),
+                dateIso: document.getElementById('edit-date-iso').value,
+                venue: document.getElementById('edit-venue').value.trim(),
+                address: document.getElementById('edit-address').value.trim(),
+                whatsapp: document.getElementById('edit-whatsapp').value.trim()
+            };
+
+            try {
+                localStorage.setItem('wedding_config_jan2027', JSON.stringify(weddingConfig));
+            } catch (err) {}
+
+            applyWeddingConfig();
+            updateCountdown();
+
+            const fb = document.getElementById('export-feedback');
+            fb.textContent = "Informations appliquées ! Vous pouvez copier ou télécharger le fichier index.html.";
+            fb.classList.remove('hidden');
+        }
+
+        function buildStandaloneHtml() {
+            // Injecte la configuration actuelle comme valeurs par défaut dans le HTML exporté
+            let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const serializedConfig = JSON.stringify(weddingConfig);
+            html = html.replace(
+                /let weddingConfig = \{[\s\S]*?\};/,
+                `let weddingConfig = ${serializedConfig};`
+            );
+            return html;
+        }
+
+        function copyToClipboardFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.warn("Copie impossible", err);
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyUpdatedHtml() {
+            const code = buildStandaloneHtml();
+            copyToClipboardFallback(code);
+            const label = document.getElementById('copy-html-btn-label');
+            label.textContent = "Code HTML copié !";
+            setTimeout(() => {
+                label.textContent = "Copier tout le code HTML";
+            }, 2200);
+        }
+
+        function downloadUpdatedHtml() {
+            const code = buildStandaloneHtml();
+            const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            const fb = document.getElementById('export-feedback');
+            fb.textContent = "Fichier index.html téléchargé. Déposez-le sur Netlify Drop pour le publier.";
+            fb.classList.remove('hidden');
+        }
+
+        function clearAllRsvps() {
+            rsvpEntries = [];
+            try {
+                localStorage.removeItem('wedding_rsvp_jan2027');
+            } catch (err) {}
+            refreshRsvpUI();
+        }
+
+        function copyRsvpSummary() {
+            const lines = rsvpEntries.map(r =>
+                `- ${r.name} : ${r.attendance} (${r.count})${r.note ? ' — ' + r.note : ''}`
+            ).join('\n') || 'Aucune réponse enregistrée.';
+            copyToClipboardFallback(`Réponses mariage ${weddingConfig.names} :\n${lines}`);
+            const btn = document.getElementById('copy-rsvp-btn-text');
+            btn.textContent = 'Copié !';
+            setTimeout(() => { btn.textContent = 'Copier le récapitulatif'; }, 2000);
+        }
+
+        function addToCalendar() {
+            const dtStart = weddingConfig.dateIso.replace(/[-:]/g, '') + '00';
+            const ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'BEGIN:VEVENT',
+                `SUMMARY:Mariage de ${weddingConfig.names}`,
+                `DTSTART:${dtStart}`,
+                `LOCATION:${weddingConfig.venue}, ${weddingConfig.address}`,
+                `DESCRIPTION:Mariage de ${weddingConfig.names} - ${weddingConfig.dateText}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\n');
+
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Mariage_Hamza_Rajae.ics';
+            link.click();
+        }
+    </script>
+</body>
+</html>
